@@ -22,7 +22,7 @@ DeployLint is a lightweight, open-source deployment review tool. It helps develo
 python -m pip install --upgrade git+https://github.com/Akmalusmonov44/django-deploylint.git
 ```
 
-Using Windows PowerShell? Replace `python` with `py` if needed. Alternatively, download the wheel from [GitHub Releases](https://github.com/Akmalusmonov44/django-deploylint/releases) and install the local file with pip. DeployLint is not published on PyPI.
+Using Windows PowerShell? Replace `python` with `py` if needed. Alternatively, download the [v0.3.0 wheel](https://github.com/Akmalusmonov44/django-deploylint/releases/download/v0.3.0/django_deploylint-0.3.0-py3-none-any.whl) and install the local file with pip. DeployLint is not published on PyPI.
 
 From the **root of your Django project** (usually the directory containing `manage.py`):
 
@@ -52,7 +52,13 @@ Unlike a runtime configuration check, DeployLint can review a checkout even if t
 
 ## See the dashboard
 
-The offline HTML report includes an overview, severity and category breakdowns, search, filters, and actionable guidance. See the [sample report and demo assets in the release](https://github.com/Akmalusmonov44/django-deploylint/releases) (synthetic data only).
+The offline HTML report includes an overview, severity and category breakdowns, search, filters, and actionable guidance.
+
+[![Real offline dashboard generated from the bundled synthetic project](https://github.com/Akmalusmonov44/django-deploylint/releases/download/v0.3.0/dashboard.png)](https://github.com/Akmalusmonov44/django-deploylint/releases/tag/v0.3.0)
+
+*Actual v0.3.0 report generated from the intentionally insecure Docker/DRF example, rendered by Chromium in the release workflow.*
+
+[Download the interactive sample HTML report](https://github.com/Akmalusmonov44/django-deploylint/releases/download/v0.3.0/sample-report.html) (open locally in your browser) · [Release and installation files](https://github.com/Akmalusmonov44/django-deploylint/releases/tag/v0.3.0).
 
 ## More workflows
 
