@@ -40,7 +40,7 @@ h3 { font-size: 21px; letter-spacing: -.025em }
 .release-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #b7e4c4; border: 1px solid #53765d; border-radius: 30px; padding: 6px 11px; margin-bottom: 24px; font-weight: 650 }
 .release-label:hover { background: #264b35 }
 .dot { width: 7px; height: 7px; background: #94e7ae; border-radius: 50% }
-.hero h1 { font-size: clamp(45px, 5.1vw, 71px); letter-spacing: -.059em; line-height: 1.03; font-weight: 800; margin-bottom: 26px }
+.hero h1 { font-size: clamp(45px, 4.4vw, 62px); letter-spacing: -.059em; line-height: 1.03; font-weight: 800; margin-bottom: 26px }
 .hero h1 em { color: var(--mint); font-style: normal }
 .lead { font-size: 18px; line-height: 1.65; color: #c4d9c9; max-width: 510px; margin-bottom: 29px }
 .hero-actions,.contribute-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
