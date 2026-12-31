@@ -10,8 +10,21 @@ security certification.
 
 ## Start here
 
-This package is not published on PyPI yet. Extract the source archive and open
-the extracted folder in a terminal. Install or update the package:
+Install from PyPI once the first package release is live:
+
+```sh
+python -m pip install django-deploylint
+```
+
+If the package has not yet been published to PyPI, install directly from the
+repository (requires Git):
+
+```sh
+python -m pip install git+https://github.com/Akmalusmonov44/django-deploylint.git
+```
+
+To develop locally, clone or extract the source archive and open the project
+folder in a terminal. Install or update the package:
 
 ```powershell
 py -m pip install --upgrade .

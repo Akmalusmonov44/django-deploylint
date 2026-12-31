@@ -20,6 +20,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/Akmalusmonov44/django-deploylint"
+Repository = "https://github.com/Akmalusmonov44/django-deploylint"
+Issues = "https://github.com/Akmalusmonov44/django-deploylint/issues"
+Changelog = "https://github.com/Akmalusmonov44/django-deploylint/blob/main/CHANGELOG.md"
+
 [project.scripts]
 django-deploylint = "django_deploylint.cli:main"
 
