@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-deploylint"
+version = "0.2.1"
+description = "Offline, read-only deployment configuration linting for Django"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["django", "security", "lint", "deployment", "configuration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Framework :: Django",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+django-deploylint = "django_deploylint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
