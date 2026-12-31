@@ -1,0 +1,10 @@
+# Intentionally unsafe static scanner fixture. Do not deploy.
+services:
+  demo:
+    build: .
+    privileged: true
+    network_mode: host
+    environment:
+      DEMO_PASSWORD: not-a-real-password
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

@@ -8,3 +8,8 @@ dist/
 .env.*
 !.env.example
 deploylint-report*.html
+
+.deploylint/
+deploylint-compare*.html
+*.vsix
+node_modules/

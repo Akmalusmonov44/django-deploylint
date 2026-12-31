@@ -1,0 +1,80 @@
+{
+  "name": "django-deploylint",
+  "displayName": "Django DeployLint",
+  "description": "Run local Django deployment reviews and inspect findings in VS Code.",
+  "version": "0.3.0",
+  "publisher": "akmalusmonov44",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akmalusmonov44/django-deploylint.git"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:deploylint.scan",
+    "onCommand:deploylint.openReport",
+    "onCommand:deploylint.clear"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "deploylint.scan",
+        "title": "Django DeployLint: Scan Workspace"
+      },
+      {
+        "command": "deploylint.openReport",
+        "title": "Django DeployLint: Open HTML Report"
+      },
+      {
+        "command": "deploylint.clear",
+        "title": "Django DeployLint: Clear Findings"
+      }
+    ],
+    "configuration": {
+      "title": "Django DeployLint",
+      "properties": {
+        "deploylint.pythonExecutable": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Trusted Python executable or launcher (e.g. py, python3, or a full path). Install Django DeployLint into this Python first. No arguments or shell syntax."
+        },
+        "deploylint.settingsFiles": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource",
+          "description": "Optional project-relative settings files in base-to-deployment order. Empty means automatic discovery."
+        },
+        "deploylint.checkGit": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Include local Git tracked-file checks."
+        },
+        "deploylint.trackHistory": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Opt in to local comparable scan history in the scanned project's .deploylint folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
