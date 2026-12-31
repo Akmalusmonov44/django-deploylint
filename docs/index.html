@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review Django deployment settings, Docker, DRF and source patterns locally. An open-source static security review toolkit with 38 rules and offline reports.">
+<meta name="theme-color" content="#10291f">
+<meta property="og:title" content="Django DeployLint — Review Django before you deploy">
+<meta property="og:description" content="Local-first deployment review for Django, DRF and Docker. No project code execution, no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://akmalusmonov44.github.io/django-deploylint/assets/dashboard.png">
+<meta property="og:url" content="https://akmalusmonov44.github.io/django-deploylint/">
+<link rel="canonical" href="https://akmalusmonov44.github.io/django-deploylint/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<title>Django DeployLint — Review Django before you deploy</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="container nav">
+    <a class="wordmark" href="#main" aria-label="Django DeployLint home">
+      <img src="assets/logo.svg" width="44" height="44" alt="">
+      <span>Django <strong>DeployLint</strong></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#demo">Live demo</a>
+      <a href="#install">Install</a>
+      <a href="#contribute">Contribute</a>
+    </nav>
+    <a class="nav-repo" href="https://github.com/Akmalusmonov44/django-deploylint"><span>GitHub</span><span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <a class="release-label" href="https://github.com/Akmalusmonov44/django-deploylint/releases/tag/v0.3.0"><span class="dot"></span> v0.3.0 alpha <span aria-hidden="true">↗</span></a>
+        <h1>Review Django<br class="hero-break"> before you <em>deploy.</em></h1>
+        <p class="lead">Catch risky deployment settings, Docker configurations and Django REST Framework patterns before production. Review everything locally, without running your project.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#install">Get started <span aria-hidden="true">→</span></a>
+          <a class="button outline" href="demo-report.html">Try the live report <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof"><span>MIT licensed</span><span>Python 3.10+</span><span>No runtime dependencies</span></div>
+      </div>
+      <figure class="hero-figure">
+        <a href="demo-report.html" class="app-window" aria-label="Open the interactive sample security report">
+          <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>deploylint-report.html</span><span class="local-text">LOCAL REPORT</span></div>
+          <img src="assets/dashboard.png" width="1280" height="1000" alt="Actual DeployLint report with 11 findings, severity cards, container and DRF categories, actionable fixes and unresolved settings." fetchpriority="high">
+          <div class="window-footer"><span>Real report · synthetic project</span><strong>Explore report <span aria-hidden="true">↗</span></strong></div>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="signal-strip" aria-label="Project overview">
+    <div class="container signal-grid">
+      <div><strong>38</strong><span>Static review rules</span></div>
+      <div><strong>Local-first</strong><span>No project source uploads</span></div>
+      <div><strong>Read-only</strong><span>No inspected code execution</span></div>
+      <div><strong>Open source</strong><span>MIT license</span></div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Find the risks that matter<br class="desktop-break"> before deployment.</h2>
+        <p>One tool for configuration review, actionable explanations and ongoing comparison. Designed to complement Django's built-in checks.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">settings.py</span>
+          <h3>Django configuration</h3>
+          <p>Review DEBUG, secret-key handling, allowed hosts, secure cookies, HTTPS and other settings patterns. Keep dynamic values explicitly unresolved.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">Dockerfile</span>
+          <h3>Container review</h3>
+          <p>Inspect Docker and Compose for review patterns such as privileged mode, daemon socket mounts, non-root user declarations and credential-like values.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">views.py</span>
+          <h3>Django REST Framework</h3>
+          <p>Review explicit permissions, authentication classes, serializers and throttling settings. Confirm intended public access manually.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">dev → prod</span>
+          <h3>Compare environments</h3>
+          <p>Compare development and production settings independently using redacted summaries instead of exposing raw setting values.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">scan --track</span>
+          <h3>Track detections over time</h3>
+          <p>Opt in to comparable local history to distinguish new, persistent and no-longer-detected findings across scans.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">--format json</span>
+          <h3>Build it into your workflow</h3>
+          <p>Use JSON output and configurable failure thresholds in CI, or try the VS Code preview extension for diagnostics in your editor.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section demo-section">
+    <div class="container demo-grid">
+      <div class="demo-copy">
+        <h2>Don't take our word for it.<br>Explore a real report.</h2>
+        <p>These reports were generated by DeployLint v0.3.0 against the intentionally insecure, bundled synthetic fixture. No private project data is included.</p>
+        <a class="button dark" href="demo-report.html">Open interactive report <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="demo-comparison.html">Explore development vs. production <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="demo-card">
+        <div class="demo-card-header"><span>Sample scan</span><span class="completed">Source scan completed</span></div>
+        <div class="demo-totals" aria-label="11 findings: 2 high, 7 medium, 2 low">
+          <div><span>All findings</span><strong>11</strong></div>
+          <div class="high"><span>High</span><strong>2</strong></div>
+          <div class="medium"><span>Medium</span><strong>7</strong></div>
+          <div class="low"><span>Low</span><strong>2</strong></div>
+        </div>
+        <div class="demo-item"><span class="severity high">HIGH</span><code>DDL030 · compose.yaml:5</code><h3>A Compose declaration enables privileged mode.</h3><p>Review whether the service needs these privileges.</p></div>
+        <div class="demo-item"><span class="severity medium">MEDIUM</span><code>DDL035 · api/views.py:7</code><h3>Explicit DRF view permissions allow anonymous access.</h3><p>Verify the route is intentionally public.</p></div>
+        <div class="demo-card-foot">Excerpt from actual synthetic scan output; findings are review prompts.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section install-section">
+    <div class="container install-grid">
+      <div>
+        <h2>Up and running in<br class="desktop-break"> two commands.</h2>
+        <p class="section-description">Python 3.10+ and Git are all you need for the GitHub install. No Django import, no service to configure, no account.</p>
+        <ul class="install-notes">
+          <li><strong>Install the tested v0.3.0 release.</strong> Pinning the release tag avoids silently installing newer development code.</li>
+          <li><strong>Open your Django project folder.</strong> Run the scan from the directory containing manage.py.</li>
+          <li><strong>Review the report.</strong> Confirm which settings are deployed and resolve findings in context.</li>
+        </ul>
+        <a class="text-link" href="https://github.com/Akmalusmonov44/django-deploylint/blob/main/docs/usage.md">Read the complete user guide <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="install-card">
+        <div class="platform-tabs" aria-label="Operating system">
+          <button class="platform active" type="button" data-platform="windows" aria-pressed="true">Windows</button>
+          <button class="platform" type="button" data-platform="unix" aria-pressed="false">macOS / Linux</button>
+        </div>
+        <div class="code-block">
+          <div class="code-head"><span>Install from GitHub</span><button class="copy" type="button" data-copy="install-command" aria-label="Copy installation command">Copy</button></div>
+          <pre><code id="install-command">py -m pip install --upgrade "git+https://github.com/Akmalusmonov44/django-deploylint.git@v0.3.0"</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-head"><span>Scan your Django project</span><button class="copy" type="button" data-copy="scan-command" aria-label="Copy scan command">Copy</button></div>
+          <pre><code id="scan-command">py -m django_deploylint scan --html --open</code></pre>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        <noscript><p>Use <code>python3</code> instead of <code>py</code> on macOS/Linux.</p></noscript>
+        <div class="wheel-download">
+          <div><strong>Don't have Git?</strong><br><span>Download the wheel, then install it locally with pip.</span></div>
+          <a class="button download" href="https://github.com/Akmalusmonov44/django-deploylint/releases/download/v0.3.0/django_deploylint-0.3.0-py3-none-any.whl">Download wheel <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="small-note">Not published on PyPI. For CI and explicit settings selection, see the <a href="https://github.com/Akmalusmonov44/django-deploylint/blob/main/docs/github-actions.md">CI guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section privacy-section">
+    <div class="container privacy-grid">
+      <div><h2>Local by design.</h2><p>DeployLint never imports or executes inspected source, reads current environment variable values, or sends your project to a server. The scanner writes HTML reports or local history only when requested.</p></div>
+      <div class="note-panel"><h3>Review, don't certify.</h3><p>Static patterns are not proof of vulnerabilities, and zero findings does not guarantee a secure deployment. Verify actual configuration with <code>manage.py check --deploy</code> in a trusted production-like environment.</p><a href="https://github.com/Akmalusmonov44/django-deploylint/blob/main/SECURITY.md">Read the security policy <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
+  <section id="contribute" class="section contribute-section">
+    <div class="container contribute-grid">
+      <div><h2>Help build a better<br class="desktop-break"> Django ecosystem.</h2><p>DeployLint is an open-source alpha project. Try it on a Django project you control, report false positives with synthetic examples, improve docs, or contribute a regression test.</p><div class="contribute-actions"><a class="button primary" href="https://github.com/Akmalusmonov44/django-deploylint/issues">Explore issues <span aria-hidden="true">→</span></a><a class="button outline" href="https://github.com/Akmalusmonov44/django-deploylint/blob/main/CONTRIBUTING.md">Contributor guide</a></div></div>
+      <div class="contribute-links">
+        <a href="https://github.com/Akmalusmonov44/django-deploylint/labels/good%20first%20issue"><span>Good first issues<small>Documentation and tests</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Akmalusmonov44/django-deploylint/issues/new/choose"><span>Report a bug or request a feature<small>Use a reproducible synthetic example</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Akmalusmonov44/django-deploylint/blob/main/docs/roadmap.md"><span>Project roadmap<small>See what we're working toward</small></span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a class="wordmark" href="#main"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Django <strong>DeployLint</strong></span></a>
+    <span>Open source under MIT · v0.3.0 alpha</span>
+    <div><a href="https://github.com/Akmalusmonov44/django-deploylint">GitHub</a><a href="https://github.com/Akmalusmonov44/django-deploylint/releases/tag/v0.3.0">Release</a><a href="https://github.com/Akmalusmonov44/django-deploylint/blob/main/LICENSE">License</a></div>
+  </div>
+</footer>
+</body>
+</html>

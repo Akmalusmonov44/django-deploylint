@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Django DeployLint — Security review</title><style>
+:root{--bg:#f0f4f2;--paper:#fff;--ink:#152c24;--muted:#536d62;--line:#d8e5dc;--green:#176548;--high:#b93c39;--medium:#bf811a;--low:#447ea3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,sans-serif}
+header{background:#103c2d;color:white;padding:18px 0;border-bottom:4px solid #66d7a0}header .inner{max-width:1180px;padding:0 24px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:780;letter-spacing:-.5px}.version{color:#b8ead7;font-size:13px}.headernote{color:#c9e9d8;font-size:12px}
+main{max-width:1180px;margin:auto;padding:32px 24px 48px}.intro{display:flex;justify-content:space-between;gap:14px;align-items:start;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-1.5px;margin:4px 0 8px}h2{font-size:19px;margin:0 0 14px;letter-spacing:-.3px}h3{font-size:16px;line-height:1.4;margin:9px 0 5px}
+p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:12px}.status{background:#deeee4;color:#22543a;border-radius:8px;padding:7px 12px;font-weight:650;font-size:13px}.status.partial{background:#fff1d6;color:#874c00}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}.metric{background:var(--paper);border:1px solid var(--line);border-top:4px solid #397d61;border-radius:12px;padding:15px 18px;display:flex;flex-direction:column}
+.metric span{font-weight:650;color:var(--muted);font-size:13px}.metric strong{font-size:34px;line-height:1.1;margin-top:7px;font-variant-numeric:tabular-nums}.metric.high{border-top-color:var(--high)}.metric.medium{border-top-color:var(--medium)}.metric.low{border-top-color:var(--low)}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(255px,1fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);padding:19px;border-radius:13px;margin-bottom:16px;min-width:0}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chartrow{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 26px;gap:10px;align-items:center;margin:9px 0;font-size:13px}.track{height:9px;background:#e9efeb;display:flex;overflow:hidden;border-radius:6px}.bar{background:#398762;height:9px;border-radius:6px}
+.bar.high{background:var(--high)}.bar.medium{background:var(--medium)}.bar.low{background:var(--low)}.trendrow{grid-template-columns:115px 1fr 30px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px;align-items:end}.controls label{flex:1;min-width:100px;font-size:12px;color:var(--muted);font-weight:700;display:flex;flex-direction:column;gap:4px}
+input,select,button{font:inherit;color:var(--ink);border:1px solid #afc0b5;background:#fff;padding:8px 10px;border-radius:7px;max-width:100%}button{cursor:pointer;font-size:12px;font-weight:650}input:focus,select:focus,button:focus{outline:2px solid #38845f;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.actions #result-count{margin-right:auto}
+.finding{border:1px solid var(--line);border-radius:10px;padding:15px;margin:10px 0;overflow-wrap:anywhere}.findinghead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;border-radius:5px;padding:3px 8px}.pill.high{background:#fce7e5;color:#992c28}.pill.medium{background:#fff0cf;color:#805100}.pill.low{background:#e1eef7;color:#225978}
+.tag{font-size:11px;font-weight:650;background:#e6f0ea;color:#285e43;padding:3px 7px;border-radius:5px}.tag.new{background:#ffebd1;color:#804a04}.tag.persistent{background:#e7edf1;color:#41586c}
+.rule{font:600 12px ui-monospace,monospace;color:#50685c}.origin{font-size:12px;color:var(--muted);margin-left:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}summary{cursor:pointer;color:var(--green);font-size:13px;font-weight:700}details p{font-size:13px}
+ul{padding-left:18px;margin:0}li{margin:6px 0;overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted)}
+.historymetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.historymetrics div{background:#f1f6f3;border-radius:8px;padding:10px}.historymetrics strong{font-size:22px;display:block}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}td:first-child{font-weight:650}td span{display:block;font-size:11px;color:var(--muted);margin-top:2px}.different{color:#a56b14;font-weight:700}.unresolved{color:#637b8b;font-weight:650}
+[hidden]{display:none!important}footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+@media(max-width:780px){.grid,.overview{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}main{padding:23px 14px}.panel{padding:15px}.headernote{display:none}}
+@media print{header{background:white;color:black;border-bottom:1px solid #aaa}.version{color:#555}.controls,.actions button{display:none}.grid,.overview{display:block}.finding{break-inside:avoid}}
+</style></head><body>
+<header><div class="inner"><div><span class="brand">Django DeployLint</span> <span class="version">v0.3.0</span></div><span class="headernote">Local analysis · no source or secret values uploaded</span></div></header>
+<main><div class="intro"><div><h1>Security review</h1><p class="muted">2 settings layer(s) · 5 additional source file(s) reviewed</p></div><div class="status ">Source scan completed</div></div>
+    <div class="metrics"><div class="metric"><span>Total findings</span><strong>11</strong></div><div class="metric high"><span>High</span><strong>2</strong></div><div class="metric medium"><span>Medium</span><strong>7</strong></div><div class="metric low"><span>Low</span><strong>2</strong></div></div>
+    <div class="overview"><section class="panel"><h2>Findings by category</h2><div class="chartrow"><span>Docker</span><div class="track"><div class="bar" style="width:100.0%"></div></div><strong>8</strong></div><div class="chartrow"><span>DRF</span><div class="track"><div class="bar" style="width:37.5%"></div></div><strong>3</strong></div></section><section class="panel"><h2>Scan history</h2><p class="muted">Run <code>scan --track --html</code> to save a local baseline and compare future complete scans.</p></section></div>
+    <div class="grid"><section class="panel"><h2>Findings</h2><div class="controls">
+    <label>Severity<select id="severity"><option value="all">All severities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+    <label>Category<select id="category"><option value="all">All categories</option><option value="DRF">DRF</option><option value="Docker">Docker</option></select></label>
+    <label>History<select id="finding-status"><option value="all">All findings</option></select></label>
+    <label>Sort<select id="sort"><option value="severity">Severity</option><option value="path">File path</option></select></label>
+    <label style="flex:2;min-width:180px">Search<input type="search" id="search" placeholder="Rule, file or message" autocomplete="off"></label></div>
+    <div class="actions"><span class="note" id="result-count" aria-live="polite">11 shown</span><button id="clear">Reset filters</button><button id="expand">Expand actions</button><button id="collapse">Collapse actions</button></div>
+    <div id="findings"><article class="finding" data-severity="high" data-category="Docker" data-status="untracked" data-path="compose.yaml" data-order="0">
+        <div class="findinghead"><span class="pill high">HIGH</span><span class="rule">DDL030</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>A Compose declaration enables privileged mode.</h3><code>compose.yaml:5</code><p class="muted small">Privileged containers receive extensive host capabilities. Review whether the service actually needs these privileges.</p>
+        <details open><summary>Recommended action</summary><p>Remove unnecessary privileges and review required capabilities.</p></details></article><article class="finding" data-severity="high" data-category="Docker" data-status="untracked" data-path="compose.yaml" data-order="1">
+        <div class="findinghead"><span class="pill high">HIGH</span><span class="rule">DDL031</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>A Compose declaration mounts a Docker socket.</h3><code>compose.yaml:10</code><p class="muted small">Access to the Docker daemon socket can give a container extensive control of the host&#x27;s containers. Restrict this mount to carefully reviewed infrastructure.</p>
+        <details open><summary>Recommended action</summary><p>Remove or tightly restrict daemon socket access.</p></details></article><article class="finding" data-severity="medium" data-category="Docker" data-status="untracked" data-path="Dockerfile" data-order="2">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL028</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>A Docker build argument or environment name looks sensitive.</h3><code>Dockerfile:3</code><p class="muted small">Build arguments and image environment variables with secret-like names can expose credentials in image layers or metadata. Prefer build secret mounts or runtime secrets.</p>
+        <details open><summary>Recommended action</summary><p>Review secret use; prefer build secret mounts or protected runtime secrets.</p></details></article><article class="finding" data-severity="medium" data-category="Docker" data-status="untracked" data-path="Dockerfile" data-order="3">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL027</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>Final Dockerfile stage has no explicit non-root USER.</h3><code>Dockerfile:5</code><p class="muted small">Running a container as root can magnify the impact of a compromise. The final image may inherit a non-root user; verify the effective user and runtime policy.</p>
+        <details open><summary>Recommended action</summary><p>Verify inherited/runtime user and configure a non-root service user when appropriate.</p></details></article><article class="finding" data-severity="medium" data-category="DRF" data-status="untracked" data-path="api/views.py" data-order="4">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL035</span><span class="tag">DRF</span><span class="origin">drf</span></div>
+        <h3>Explicit DRF view permissions allow anonymous access.</h3><code>api/views.py:7</code><p class="muted small">An explicit AllowAny or empty view permission list may expose a route to anonymous users. Public routes can be legitimate; review the actual endpoint.</p>
+        <details open><summary>Recommended action</summary><p>Verify the route is intentionally public or apply appropriate permissions.</p></details></article><article class="finding" data-severity="medium" data-category="DRF" data-status="untracked" data-path="api/views.py" data-order="5">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL037</span><span class="tag">DRF</span><span class="origin">drf</span></div>
+        <h3>DRF authentication classes are explicitly empty.</h3><code>api/views.py:8</code><p class="muted small">An empty authentication-class list tells DRF not to authenticate through its configured mechanisms. Confirm that the API intentionally uses another trusted authentication design or is public.</p>
+        <details open><summary>Recommended action</summary><p>Verify the endpoint uses a suitable trusted authentication design.</p></details></article><article class="finding" data-severity="medium" data-category="DRF" data-status="untracked" data-path="api/views.py" data-order="6">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL036</span><span class="tag">DRF</span><span class="origin">drf</span></div>
+        <h3>ModelSerializer exposes all fields or uses an exclusion list.</h3><code>api/views.py:12</code><p class="muted small">Serializing every model field can accidentally expose new sensitive fields when the model changes. Prefer an explicit list of public fields.</p>
+        <details open><summary>Recommended action</summary><p>Prefer an explicit allowlist of fields intended for the API.</p></details></article><article class="finding" data-severity="medium" data-category="Docker" data-status="untracked" data-path="compose.yaml" data-order="7">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL032</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>A Compose declaration uses host networking.</h3><code>compose.yaml:6</code><p class="muted small">Host networking removes part of the usual network isolation. It may be appropriate in special deployments; confirm it is intentional.</p>
+        <details open><summary>Recommended action</summary><p>Prefer isolated networking unless host mode is required.</p></details></article><article class="finding" data-severity="medium" data-category="Docker" data-status="untracked" data-path="compose.yaml" data-order="8">
+        <div class="findinghead"><span class="pill medium">MEDIUM</span><span class="rule">DDL033</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>A Compose declaration contains a literal credential-like value.</h3><code>compose.yaml:8</code><p class="muted small">Credentials written directly into Compose configuration may be committed or exposed. Use protected runtime configuration or Compose secrets.</p>
+        <details open><summary>Recommended action</summary><p>Review whether it is a secret; move sensitive values to protected runtime configuration.</p></details></article><article class="finding" data-severity="low" data-category="Docker" data-status="untracked" data-path="Dockerfile" data-order="9">
+        <div class="findinghead"><span class="pill low">LOW</span><span class="rule">DDL026</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>Base image has an implicit or latest tag.</h3><code>Dockerfile:2</code><p class="muted small">Implicit or latest image tags can change without a code change, making builds hard to reproduce. Use a maintained version or digest and update deliberately.</p>
+        <details open><summary>Recommended action</summary><p>Use a maintained explicit image version or digest and plan updates.</p></details></article><article class="finding" data-severity="low" data-category="Docker" data-status="untracked" data-path="Dockerfile" data-order="10">
+        <div class="findinghead"><span class="pill low">LOW</span><span class="rule">DDL029</span><span class="tag">Docker</span><span class="origin">docker</span></div>
+        <h3>Broad build-context copy without a nearby .dockerignore.</h3><code>Dockerfile:4</code><p class="muted small">Broadly copying a build context without an ignore file can include local databases, credentials or generated files. Limit the files entering the image.</p>
+        <details open><summary>Recommended action</summary><p>Review build context and exclude sensitive or generated files.</p></details></article></div><p id="empty" hidden>No findings match this filter.</p></section>
+    <aside><section class="panel"><h2>Settings layers</h2><ul><li>config/settings/base.py</li><li>config/settings/production.py</li></ul></section>
+    <section class="panel"><h2>Unresolved settings (5)</h2><p class="note">Dynamic or not established by source; verify at runtime.</p><ul><li>CORS_ALLOW_ALL_ORIGINS</li><li>CORS_ALLOW_CREDENTIALS</li><li>CORS_ORIGIN_ALLOW_ALL</li><li>DATABASES</li><li>SECRET_KEY</li></ul></section>
+    <section class="panel"><h2>Assumed defaults (1)</h2><ul><li>SECRET_KEY_FALLBACKS</li></ul></section>
+    <section class="panel"><h2>Coverage notes</h2><ul class="note"><li>Selected the literal settings module from manage.py; verify that this is your deployment configuration.</li><li>Absent settings use documented Django 5.2/6.0 core defaults as deployment review prompts; dynamic or imported values remain unresolved.</li><li>Static source review only; project code is never imported, executed, or sent anywhere.</li><li>Review unresolved settings, external overrides, and actual deployment configuration with Django&#x27;s runtime deployment checks.</li><li>Git hygiene disabled.</li></ul></section></aside></div><footer>Offline report · Review prompts are not proof of vulnerabilities or security certification. Verify effective deployment settings.</footer></main>
+<script>
+const severity = document.getElementById("severity"), search = document.getElementById("search");
+const cat = document.getElementById("category"), statusFilter = document.getElementById("finding-status"), sorter = document.getElementById("sort");
+const container = document.getElementById("findings"), all = Array.from(container.querySelectorAll(".finding"));
+const levels = {high: 3, medium: 2, low: 1};
+function filter() {
+  const query = search.value.trim().toLowerCase();
+  let shown = 0;
+  const rows = all.slice();
+  rows.sort((a,b) => sorter.value === "path" ? a.dataset.path.localeCompare(b.dataset.path) :
+    (levels[b.dataset.severity] - levels[a.dataset.severity]) || Number(a.dataset.order) - Number(b.dataset.order));
+  for (const item of rows) {
+    container.appendChild(item);
+    const match = (severity.value === "all" || severity.value === item.dataset.severity) &&
+      (cat.value === "all" || cat.value === item.dataset.category) &&
+      (statusFilter.value === "all" || statusFilter.value === item.dataset.status) &&
+      item.textContent.toLowerCase().includes(query);
+    item.hidden = !match;
+    if (match) shown++;
+  }
+  document.getElementById("result-count").textContent = shown + " of " + all.length + " shown";
+  document.getElementById("empty").hidden = shown !== 0;
+}
+for (const control of [severity,cat,statusFilter,sorter]) control.addEventListener("change",filter);
+search.addEventListener("input",filter);
+document.getElementById("clear").addEventListener("click",()=>{severity.value=cat.value=statusFilter.value="all"; search.value=""; sorter.value="severity"; filter();});
+document.getElementById("expand").addEventListener("click",()=>{for(const item of all) if(!item.hidden) item.querySelector("details").open=true;});
+document.getElementById("collapse").addEventListener("click",()=>{for(const item of all) item.querySelector("details").open=false;});
+</script></body></html>

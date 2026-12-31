@@ -13,3 +13,5 @@ deploylint-report*.html
 deploylint-compare*.html
 *.vsix
 node_modules/
+
+site-previews/
