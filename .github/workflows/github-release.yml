@@ -1,0 +1,98 @@
+name: GitHub release
+# Publishing is intentional: update the release-version file on main to release
+# a matching package version, or manually rerun this workflow. Never publishes to PyPI.
+on:
+  push:
+    branches: [main]
+    paths: [".github/release-version"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify release version matches the package
+        id: version
+        run: |
+          python - <<'PY'
+          import os, re, tomllib
+          from pathlib import Path
+          version = Path(".github/release-version").read_text().strip()
+          assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
+          assert tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"] == version
+          assert Path(f"docs/release-notes-{version}.md").is_file()
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print(f"version={version}", file=f)
+          PY
+      - name: Build and validate Python distributions
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check --strict dist/*
+          python -m pip install dist/*.whl
+          python -m unittest discover -s tests -v
+      - name: Generate real dashboard from synthetic data
+        run: |
+          mkdir release-assets
+          cp dist/* release-assets/
+          python -m django_deploylint scan --root examples/advanced_demo --no-git --fail-on never --html --output "$PWD/release-assets/sample-report.html"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          assets = Path("release-assets").resolve()
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1280, "height": 1000}, device_scale_factor=1)
+              page.goto((assets / "sample-report.html").as_uri())
+              assert page.locator(".metric strong").first.inner_text() == "11"
+              page.screenshot(path=str(assets / "dashboard.png"))
+              browser.close()
+          PY
+          cp "docs/release-notes-${{ steps.version.outputs.version }}.md" release-notes.md
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-release-assets
+          path: |
+            release-assets/
+            release-notes.md
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-release-assets
+      - name: Create GitHub prerelease (never overwrite an existing release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists; review it manually before publishing."
+            exit 1
+          fi
+          gh release create "$tag" release-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Django DeployLint $tag (alpha)" --notes-file release-notes.md --prerelease

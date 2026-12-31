@@ -1,3 +1,5 @@
 include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
 recursive-include examples *.py *.html Dockerfile* *.dockerfile *.yaml *.yml
 recursive-include tests *.py
+
+recursive-include docs *.md *.svg *.gif

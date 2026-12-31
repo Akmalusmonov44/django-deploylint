@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176" role="img" aria-labelledby="title desc">
+<title id="title">Django DeployLint</title><desc id="desc">A mint green shield with a terminal prompt and a check mark on a dark forest green rounded square.</desc>
+<rect x="8" y="8" width="160" height="160" rx="38" fill="#103c2d"/>
+<path d="M88 31 137 49v37c0 27-18 47-49 60-31-13-49-33-49-60V49z" fill="#164f3a" stroke="#8de9b4" stroke-width="7" stroke-linejoin="round"/>
+<path d="m59 62 17 13-17 13M87 91h18" fill="none" stroke="#f3fff7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m80 114 10 10 24-24" fill="none" stroke="#8de9b4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
