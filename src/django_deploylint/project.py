@@ -8,6 +8,8 @@ import re
 from typing import Iterable
 
 from .scanner import Finding, ScanError, read_tree, rel, MAX_BYTES
+from .docker import is_container_file, container_findings
+from .drf import drf_python_findings
 
 SKIP_DIRS = {".git", ".hg", ".svn", ".venv", "venv", "env", "virtualenv", "site-packages",
              "node_modules", "__pycache__", "build", "dist", ".tox", ".nox", ".pytest_cache",
@@ -44,7 +46,9 @@ def inventory(root: Path) -> tuple[list[Path], list[str]]:
                          and not (folder / d / "pyvenv.cfg").is_file())
         for name in sorted(names):
             path = folder / name
-            if path.suffix.lower() not in {".py", ".html", ".djhtml"}:
+            if path.suffix.lower() not in {".py", ".html", ".djhtml"} and not is_container_file(path):
+                continue
+            if re.fullmatch(r"deploylint-(?:report|compare)(?:-\d+)?\.html", name, re.I):
                 continue
             if not safe_inside(root, path) or not path.is_file():
                 continue
@@ -168,6 +172,7 @@ def python_findings(tree: ast.Module, label: str) -> list[Finding]:
                 if interpolated:
                     add("DDL022", node.lineno, "A SQL-like method receives dynamically constructed text.",
                         "Verify this is SQL and use parameterized queries rather than interpolating input.")
+    out.update(drf_python_findings(tree, label, resolved))
     return sorted(out, key=lambda f: (f.line or 0, f.rule, f.message))
 
 
@@ -190,6 +195,13 @@ def source_scan(root: Path, paths: list[Path], exclude: set[str]) -> tuple[list[
             total_bytes += size
             if path.suffix.lower() == ".py":
                 findings.extend(python_findings(read_tree(path, label), label))
+            elif is_container_file(path):
+                with path.open("r", encoding="utf-8") as fh:
+                    content = fh.read(MAX_BYTES + 1)
+                if len(content) > MAX_BYTES:
+                    failures += 1
+                    continue
+                findings.extend(container_findings(path, label, content))
             else:
                 # Inspect only single-line Django variable tags; this is a pattern, not taint analysis.
                 with path.open("r", encoding="utf-8") as fh:

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- Redacted independent development/production settings comparison (text, JSON and HTML).
+- Opt-in, scope-aware local scan history with baseline, new, persistent and no-longer-detected findings.
+- Plain-language explanations and categories for all 38 rules.
+- 8 Docker/Compose and 5 Django REST Framework rule additions.
+- Interactive offline dashboard with category charts, severity/category/history filtering,
+  sorting, collapsible fixes and comparable scan trends.
+- Local VS Code preview extension with Problems integration, HTML reports, workspace trust and Node tests.
+- Source and extension CI; no third-party Python runtime dependencies.
+
 ## 0.2.1
 
 - Print an absolute path and percent-encoded local file URL for HTML reports.

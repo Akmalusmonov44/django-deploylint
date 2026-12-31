@@ -12,7 +12,7 @@ import tokenize
 MAX_BYTES = 1024 * 1024
 UNKNOWN = object()
 LEVELS = {"low": 1, "medium": 2, "high": 3}
-RULE_IDS = tuple(f"DDL{i:03d}" for i in range(1, 26))
+RULE_IDS = tuple(f"DDL{i:03d}" for i in range(1, 39))
 # Core defaults documented in Django 5.2 and 6.0. Applied only to
 # unassigned keys, never to unknown values from dynamic code/imports.
 DEFAULTS = {
@@ -25,7 +25,7 @@ KEYS = {
     "DEBUG", "SECRET_KEY", "SECRET_KEY_FALLBACKS", "ALLOWED_HOSTS",
     "SESSION_COOKIE_SECURE", "CSRF_COOKIE_SECURE", "SECURE_SSL_REDIRECT",
     "SECURE_HSTS_SECONDS", "MIDDLEWARE", "CORS_ALLOW_ALL_ORIGINS",
-    "CORS_ORIGIN_ALLOW_ALL", "CORS_ALLOW_CREDENTIALS", "DATABASES",
+    "CORS_ORIGIN_ALLOW_ALL", "CORS_ALLOW_CREDENTIALS", "DATABASES", "REST_FRAMEWORK", "INSTALLED_APPS",
 }
 
 
@@ -62,9 +62,18 @@ class Report:
     defaulted: list[str] = field(default_factory=list)
     scanned_source_files: int = 0
     complete: bool = True
+    settings_summary: dict[str, dict[str, str]] = field(default_factory=dict)
+    history: dict | None = None
 
     def as_dict(self) -> dict:
-        return asdict(self)
+        from .rules import category, explanation
+        result = asdict(self)
+        for i, finding in enumerate(result["findings"]):
+            finding["category"] = category(finding["rule"])
+            finding["explanation"] = explanation(finding["rule"])
+            if self.history and i < len(self.history.get("statuses", [])):
+                finding["status"] = self.history["statuses"][i]
+        return result
 
 
 class ScanError(Exception):
@@ -303,6 +312,8 @@ def scan(root: Path, settings: list[str] | None = None, *, git: bool = True,
          defaults: bool = True, project: bool = True) -> Report:
     from .project import discover, inventory, source_scan
     from .patterns import settings_patterns
+    from .drf import drf_settings_findings
+    from .comparison import summarize_settings
 
     root = root.resolve()
     if not root.is_dir():
@@ -364,6 +375,7 @@ def scan(root: Path, settings: list[str] | None = None, *, git: bool = True,
     else:
         notes.append("Django default-value checks disabled.")
     findings = run_rules(state)
+    findings.extend(drf_settings_findings(state, files[-1], defaults))
     # Source-level findings persist even if a later layer overrides that literal.
     # Avoid duplicate reporting of the same rule and source line.
     unique = {(f.rule, f.path, f.line, f.origin): f for f in source_findings + findings}
@@ -386,4 +398,5 @@ def scan(root: Path, settings: list[str] | None = None, *, git: bool = True,
     notes.extend(coverage_notes)
     findings = sorted(set(findings), key=lambda f: (-LEVELS[f.severity], f.path, f.line or 0, f.rule, f.message))
     unresolved = sorted(key for key in KEYS if key not in state or state[key].value is UNKNOWN)
-    return Report(files, findings, unresolved, notes, sorted(defaulted), scanned, not coverage_notes)
+    return Report(files, findings, unresolved, notes, sorted(defaulted), scanned, not coverage_notes,
+                  summarize_settings(state))
